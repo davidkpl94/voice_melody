@@ -1,0 +1,26 @@
+name: voice_melody
+description: Record a sung melody and replay it through a virtual instrument.
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  record: ^5.0.0
+  pitch_detector_dart: ^0.2.0
+  flutter_midi_pro: ^2.0.0
+  just_audio: ^0.9.0
+  permission_handler: ^11.0.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^3.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/soundfonts/
