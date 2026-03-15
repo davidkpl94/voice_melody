@@ -19,9 +19,19 @@ class MidiPlayerService {
       'assets/soundfonts/GeneralUser_GS.sf2';
 
   /// Load the soundfont. Call once at app start.
+  /// Throws a human-readable [Exception] if the SF2 asset is missing.
   Future<void> loadSoundfont({required Instrument instrument}) async {
-    // Copy the bundled asset to a temporary file that FluidSynth can read.
-    final data = await rootBundle.load(_soundfontAsset);
+    late final ByteData data;
+    try {
+      data = await rootBundle.load(_soundfontAsset);
+    } catch (_) {
+      throw Exception(
+        'Soundfont not found.\n'
+        'Download GeneralUser_GS.sf2 and place it at\n'
+        'assets/soundfonts/GeneralUser_GS.sf2, then rebuild.',
+      );
+    }
+
     final bytes = data.buffer.asUint8List();
     _currentProgram = instrument.gmProgram;
     _currentBank = 0;
